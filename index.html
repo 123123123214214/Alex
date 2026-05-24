@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alex - 简历优化 & 求职陪跑</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Warm Coral + Deep Navy — Modern Youthful
+   =========================================== */
+:root {
+  /* Brand Colors */
+  --coral: #FF6B35;
+  --coral-light: #FF8C5A;
+  --coral-glow: rgba(255, 107, 53, 0.25);
+  --coral-soft: rgba(255, 107, 53, 0.12);
+
+  /* Backgrounds */
+  --bg-deep: #13151A;
+  --bg-primary: #1A1D25;
+  --bg-secondary: #21242E;
+  --bg-elevated: #282C38;
+
+  /* Text */
+  --text-primary: #F0EDE8;
+  --text-secondary: #9A9690;
+  --text-muted: #6B6762;
+
+  /* Accent Colors */
+  --mint: #00B894;
+  --mint-glow: rgba(0, 184, 148, 0.2);
+  --yellow: #FDCB6E;
+  --yellow-glow: rgba(253, 203, 110, 0.2);
+
+  /* Semantic */
+  --danger: #E17055;
+  --success: #00B894;
+  --warning: #FDCB6E;
+
+  /* Glass */
+  --glass-bg: rgba(33, 36, 46, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(20px);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Sizing - use clamp() for responsiveness */
+  --title-size: clamp(2rem, 5.5vw, 4.5rem);
+  --h2-size: clamp(1.3rem, 3vw, 2.5rem);
+  --h3-size: clamp(1rem, 2vw, 1.75rem);
+  --body-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  --small-size: clamp(0.65rem, 1vw, 0.875rem);
+  --data-size: clamp(2.5rem, 6vw, 5rem);
+
+  /* Spacing */
+  --slide-padding: clamp(1.5rem, 5vw, 5rem);
+  --content-gap: clamp(0.75rem, 1.5vw, 2rem);
+  --element-gap: clamp(0.4rem, 0.8vw, 1rem);
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.3s;
+  --duration-normal: 0.6s;
+  --duration-slow: 0.9s;
+
+  /* Layout */
+  --nav-height: 0px;
+}
+
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  background: var(--bg-deep);
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+.card, .container, .content-box {
+  max-width: min(90vw, 1000px);
+  max-height: min(80vh, 700px);
+}
+
+img, .image-placeholder {
+  max-width: 100%;
+  max-height: min(50vh, 400px);
+  object-fit: contain;
+}
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { display: none; }
+
+/* ===========================================
+   ENTRANCE ANIMATIONS
+   Triggered by .visible class
+   =========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity var(--duration-normal) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity var(--duration-normal) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity var(--duration-normal) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-expo),
+    transform var(--duration-slow) var(--ease-spring);
+}
+
+.reveal-blur {
+  opacity: 0;
+  filter: blur(12px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-expo),
+    filter var(--duration-slow) var(--ease-out-expo);
+}
+
+.slide.visible .reveal,
+.slide.visible .reveal-left,
+.slide.visible .reveal-right { opacity: 1; transform: translate(0); }
+
+.slide.visible .reveal-scale { opacity: 1; transform: scale(1); }
+.slide.visible .reveal-blur { opacity: 1; filter: blur(0); }
+
+/* Staggered delays */
+.reveal:nth-child(1), .reveal-left:nth-child(1), .reveal-right:nth-child(1),
+.reveal-scale:nth-child(1), .reveal-blur:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2), .reveal-left:nth-child(2), .reveal-right:nth-child(2),
+.reveal-scale:nth-child(2), .reveal-blur:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3), .reveal-left:nth-child(3), .reveal-right:nth-child(3),
+.reveal-scale:nth-child(3), .reveal-blur:nth-child(3) { transition-delay: 0.35s; }
+.reveal:nth-child(4), .reveal-left:nth-child(4), .reveal-right:nth-child(4),
+.reveal-scale:nth-child(4), .reveal-blur:nth-child(4) { transition-delay: 0.5s; }
+.reveal:nth-child(5), .reveal:nth-child(6) { transition-delay: 0.65s; }
+
+/* ===========================================
+   PROGRESS BAR
+   =========================================== */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--coral), var(--coral-light));
+  z-index: 10000;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ===========================================
+   NAVIGATION DOTS
+   =========================================== */
+.nav-dots {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.nav-dot.active {
+  background: var(--coral);
+  box-shadow: 0 0 8px var(--coral-glow);
+  transform: scale(1.3);
+}
+
+.nav-dot:hover { background: rgba(255, 255, 255, 0.5); }
+
+/* ===========================================
+   KEYBOARD HINT
+   =========================================== */
+.keyboard-hint {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  z-index: 9998;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.keyboard-hint.hidden { opacity: 0; }
+
+/* ===========================================
+   PARTICLES BACKGROUND
+   =========================================== */
+.particles-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===========================================
+   GRADIENT AMBIENT ORBS
+   =========================================== */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-coral {
+  width: clamp(200px, 40vw, 500px);
+  height: clamp(200px, 40vw, 500px);
+  background: var(--coral);
+  top: -15%;
+  right: -10%;
+}
+
+.orb-mint {
+  width: clamp(150px, 30vw, 400px);
+  height: clamp(150px, 30vw, 400px);
+  background: var(--mint);
+  bottom: -10%;
+  left: -8%;
+}
+
+.orb-yellow {
+  width: clamp(100px, 25vw, 300px);
+  height: clamp(100px, 25vw, 300px);
+  background: var(--yellow);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ===========================================
+   SLIDE: COVER (Slide 1)
+   =========================================== */
+.slide-cover {
+  background: linear-gradient(160deg, #1a1210 0%, #15171E 30%, #13151A 60%, #15171E 100%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--content-gap);
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: min(85vw, 700px);
+}
+
+.cover-title .highlight {
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cover-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.cover-author {
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  color: var(--coral-light);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: var(--element-gap);
+}
+
+/* ===========================================
+   SLIDE: PAIN POINT (Slide 2, 3, 4)
+   =========================================== */
+.slide-pain {
+  background: linear-gradient(180deg, #14161C 0%, #1A1D25 100%);
+}
+
+.pain-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--content-gap);
+}
+
+.pain-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(225, 112, 85, 0.12);
+  border: 1px solid rgba(225, 112, 85, 0.2);
+  border-radius: 100px;
+  padding: clamp(0.3rem, 0.6vw, 0.6rem) clamp(0.75rem, 1.5vw, 1.5rem);
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  color: var(--danger);
+  width: fit-content;
+}
+
+.pain-title {
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.pain-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.pain-insight {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 500;
+  padding: clamp(0.75rem, 1.5vw, 1.5rem);
+  background: var(--coral-soft);
+  border-left: 3px solid var(--coral);
+  border-radius: 0 8px 8px 0;
+  max-width: 600px;
+}
+
+/* Big number for Slide 2 */
+.big-number {
+  font-family: var(--font-display);
+  font-size: var(--data-size);
+  font-weight: 800;
+  color: var(--coral);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.big-number-label {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.number-container {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.number-suffix {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 700;
+  color: var(--coral-light);
+}
+
+/* ===========================================
+   SLIDE: BRIDGE (Slide 5)
+   =========================================== */
+.slide-bridge {
+  background: linear-gradient(180deg, #14161C 0%, #18130F 40%, #19120F 100%);
+  transition: background 2s var(--ease-out-expo);
+}
+
+.slide-bridge.visible {
+  background: linear-gradient(180deg, #14161C 0%, #1A1815 40%, #1A1A18 100%);
+}
+
+.bridge-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.bridge-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: min(85vw, 650px);
+  color: var(--text-primary);
+}
+
+.bridge-quote .em {
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bridge-sub {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+/* ===========================================
+   SLIDE: PERSONAL STORY (Slide 6)
+   =========================================== */
+.slide-story {
+  background: var(--bg-primary);
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.story-left {
+  flex: 0 0 clamp(150px, 25vw, 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.story-avatar {
+  width: clamp(120px, 20vw, 240px);
+  height: clamp(120px, 20vw, 240px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 8px 32px var(--coral-glow);
+}
+
+.story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.story-tag {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  padding: 0.3rem 0.8rem;
+  background: var(--coral-soft);
+  border: 1px solid rgba(255, 107, 53, 0.2);
+  border-radius: 100px;
+  color: var(--coral-light);
+  white-space: nowrap;
+}
+
+.story-right {
+  flex: 1;
+  min-width: 280px;
+}
+
+.story-title {
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--content-gap);
+}
+
+.story-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.timeline-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  margin-top: 0.4em;
+  box-shadow: 0 0 8px var(--coral-glow);
+}
+
+.timeline-line {
+  position: absolute;
+  left: 5px;
+  top: 20px;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 107, 53, 0.2);
+}
+
+.timeline-text {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.timeline-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ===========================================
+   SLIDE: SERVICE OVERVIEW (Slide 7)
+   =========================================== */
+.slide-service-overview {
+  background: var(--bg-deep);
+}
+
+.overview-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.overview-title {
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.overview-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.overview-cards {
+  display: flex;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.overview-card {
+  flex: 1;
+  min-width: 260px;
+  max-width: 380px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 53, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.overview-card-icon {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.overview-card-title {
+  font-family: var(--font-display);
+  font-size: var(--h3-size);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.overview-card-desc {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.overview-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.overview-arrow {
+  font-size: 1.5rem;
+  color: var(--coral);
+}
+
+.overview-connector-text {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 150px;
+}
+
+.overview-bottom {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 500;
+  text-align: center;
+  max-width: 600px;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  background: var(--coral-soft);
+  border-radius: 12px;
+}
+
+/* ===========================================
+   SLIDE: SERVICE INTRO (Slide 8, 11)
+   =========================================== */
+.slide-service-intro {
+  background: var(--bg-primary);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--coral-soft);
+  border: 1px solid rgba(255, 107, 53, 0.2);
+  border-radius: 100px;
+  padding: clamp(0.3rem, 0.6vw, 0.6rem) clamp(0.75rem, 1.5vw, 1.5rem);
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  color: var(--coral-light);
+  width: fit-content;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.intro-desc {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+.intro-diff {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+}
+
+.diff-card {
+  flex: 1;
+  min-width: 220px;
+  max-width: 350px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 14px;
+}
+
+.diff-card.bad {
+  background: rgba(225, 112, 85, 0.06);
+  border: 1px solid rgba(225, 112, 85, 0.15);
+}
+
+.diff-card.good {
+  background: rgba(0, 184, 148, 0.06);
+  border: 1px solid rgba(0, 184, 148, 0.15);
+}
+
+.diff-card-label {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.diff-card-label.bad { color: var(--danger); }
+.diff-card-label.good { color: var(--mint); }
+
+.diff-card-text {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.intro-audience {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  background: var(--bg-secondary);
+  border-radius: 10px;
+}
+
+/* ===========================================
+   SLIDE: PROCESS FLOW (Slide 9)
+   =========================================== */
+.slide-process {
+  background: var(--bg-deep);
+}
+
+.process-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.process-steps {
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.process-step {
+  flex: 1;
+  min-width: 200px;
+  max-width: 260px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+}
+
+.process-step:hover {
+  border-color: rgba(255, 107, 53, 0.25);
+  transform: translateY(-3px);
+}
+
+.process-step-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--coral);
+  opacity: 0.3;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+}
+
+.process-step-icon {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.process-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.process-step-desc {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.process-deliverable {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  color: var(--mint);
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 184, 148, 0.08);
+  border-radius: 100px;
+  display: inline-block;
+}
+
+.process-step-line {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .process-step-line {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * clamp(0.75rem, 1.5vw, 1.5rem));
+    width: calc(clamp(0.75rem, 1.5vw, 1.5rem));
+    height: 2px;
+    background: rgba(255, 107, 53, 0.2);
+  }
+}
+
+/* ===========================================
+   SLIDE: BEFORE/AFTER (Slide 10)
+   =========================================== */
+.slide-before-after {
+  background: var(--bg-primary);
+}
+
+.ba-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.ba-pair {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+}
+
+.ba-card {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  padding: clamp(1rem, 2vw, 2rem);
+  border-radius: 16px;
+}
+
+.ba-card.before {
+  background: rgba(225, 112, 85, 0.06);
+  border: 1px solid rgba(225, 112, 85, 0.2);
+}
+
+.ba-card.after {
+  background: rgba(0, 184, 148, 0.06);
+  border: 1px solid rgba(0, 184, 148, 0.2);
+}
+
+.ba-label {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.ba-label.before { color: var(--danger); }
+.ba-label.after { color: var(--mint); }
+
+.ba-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  padding: clamp(0.75rem, 1.2vw, 1.25rem);
+  border-radius: 10px;
+}
+
+.ba-card.before .ba-text {
+  background: rgba(225, 112, 85, 0.05);
+  border-left: 3px solid var(--danger);
+}
+
+.ba-card.after .ba-text {
+  background: rgba(0, 184, 148, 0.05);
+  border-left: 3px solid var(--mint);
+}
+
+.ba-annotations {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.ba-annotation {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+  padding: 0.25rem 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: 100px;
+  color: var(--text-muted);
+}
+
+.ba-quote {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 500;
+  text-align: center;
+  padding: clamp(0.75rem, 1.2vw, 1rem);
+  background: var(--coral-soft);
+  border-radius: 12px;
+}
+
+/* ===========================================
+   SLIDE: PROCESS MAP (Slide 12)
+   =========================================== */
+.slide-process-map {
+  background: var(--bg-deep);
+}
+
+.map-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.map-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.map-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: clamp(0.5rem, 1vw, 0.75rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.map-node:hover {
+  border-color: rgba(255, 107, 53, 0.25);
+  transform: translateY(-2px);
+}
+
+.map-node-num {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.map-node-icon {
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+.map-node-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* ===========================================
+   SLIDE: FEATURE HIGHLIGHT (Slide 13)
+   =========================================== */
+.slide-features {
+  background: var(--bg-primary);
+}
+
+.features-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.features-cards {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.feature-card {
+  flex: 1;
+  min-width: 240px;
+  max-width: 350px;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 53, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.feature-desc {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===========================================
+   SLIDE: SUMMARY EQUATION (Slide 14)
+   =========================================== */
+.slide-equation {
+  background: var(--bg-deep);
+}
+
+.equation-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.equation-box {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+.equation-factor {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 700;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.equation-operator {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.equation-equals {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--mint);
+}
+
+.equation-result {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--coral), var(--mint));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.equation-mapping {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.equation-map-item {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary);
+  border-radius: 100px;
+}
+
+.equation-map-item span {
+  color: var(--coral-light);
+  font-weight: 600;
+}
+
+.equation-bottom {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 500;
+}
+
+/* ===========================================
+   SLIDE: DATA WALL (Slide 15)
+   =========================================== */
+.slide-data {
+  background: linear-gradient(180deg, var(--bg-deep) 0%, #1a1310 100%);
+}
+
+.data-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  width: 100%;
+  max-width: 900px;
+}
+
+.data-card {
+  text-align: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.data-card:hover {
+  border-color: rgba(255, 107, 53, 0.25);
+  box-shadow: 0 4px 24px rgba(255, 107, 53, 0.08);
+}
+
+.data-number {
+  font-family: var(--font-display);
+  font-size: var(--data-size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.data-number.coral { color: var(--coral); }
+.data-number.yellow { color: var(--yellow); }
+.data-number.mint { color: var(--mint); }
+
+.data-label {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* ===========================================
+   SLIDE: CASE STUDY (Slide 16, 17, 18)
+   =========================================== */
+.slide-case {
+  background: var(--bg-primary);
+}
+
+.case-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.case-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.case-avatar-sm {
+  width: clamp(40px, 6vw, 60px);
+  height: clamp(40px, 6vw, 60px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.case-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.case-name {
+  font-family: var(--font-display);
+  font-size: var(--h3-size);
+  font-weight: 700;
+}
+
+.case-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+}
+
+.case-story {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+}
+
+.case-phase {
+  flex: 1;
+  min-width: 200px;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+}
+
+.case-phase-title {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.case-phase-title.start { color: var(--danger); }
+.case-phase-title.process { color: var(--yellow); }
+.case-phase-title.result { color: var(--mint); }
+
+.case-phase-text {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.case-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  color: var(--coral-light);
+  text-align: center;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  background: var(--coral-soft);
+  border-radius: 12px;
+  margin-top: var(--element-gap);
+}
+
+/* ===========================================
+   SLIDE: COMPARISON (Slide 19)
+   =========================================== */
+.slide-comparison {
+  background: var(--bg-deep);
+}
+
+.comp-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.comp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+}
+
+.comp-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.comp-label {
+  flex-shrink: 0;
+  width: clamp(80px, 12vw, 140px);
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.comp-bar-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comp-bar-wrapper {
+  flex: 1;
+  height: clamp(24px, 3.5vh, 40px);
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.comp-bar {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 0.75rem;
+  transition: width 1.2s var(--ease-spring);
+}
+
+.comp-bar.bad {
+  background: rgba(225, 112, 85, 0.3);
+  width: 0%;
+}
+
+.comp-bar.good {
+  background: linear-gradient(90deg, var(--coral), var(--coral-light));
+  width: 0%;
+}
+
+.comp-bar.mint-bar {
+  background: linear-gradient(90deg, var(--mint), #00d4a8);
+  width: 0%;
+}
+
+.comp-bar.yellow-bar {
+  background: linear-gradient(90deg, var(--yellow), #ffe088);
+  width: 0%;
+}
+
+.slide.visible .comp-bar { width: var(--bar-width, 100%); }
+
+.comp-value {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  width: 60px;
+  text-align: right;
+}
+
+.comp-arrow {
+  font-size: clamp(0.8rem, 1.2vw, 1.2rem);
+  color: var(--mint);
+  flex-shrink: 0;
+}
+
+.comp-bottom {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 500;
+  text-align: center;
+  padding: clamp(0.5rem, 1vw, 0.75rem);
+  background: var(--coral-soft);
+  border-radius: 10px;
+}
+
+/* ===========================================
+   SLIDE: TESTIMONIALS (Slide 20, 21)
+   =========================================== */
+.slide-testimonial {
+  background: var(--bg-primary);
+}
+
+.testimonial-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.testimonial-cards {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.testimonial-card {
+  flex: 1;
+  min-width: 250px;
+  max-width: 370px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 107, 53, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.testimonial-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.testimonial-name {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.testimonial-cohort {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  color: var(--text-muted);
+}
+
+.testimonial-text {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.testimonial-satisfaction {
+  text-align: center;
+  margin-top: var(--element-gap);
+}
+
+.satisfaction-number {
+  font-family: var(--font-display);
+  font-size: var(--data-size);
+  font-weight: 800;
+  color: var(--mint);
+  line-height: 1;
+}
+
+.satisfaction-label {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ===========================================
+   SLIDE: PRICING (Slide 22)
+   =========================================== */
+.slide-pricing {
+  background: var(--bg-deep);
+}
+
+.pricing-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.pricing-cards {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.pricing-card {
+  flex: 1;
+  min-width: 220px;
+  max-width: 300px;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+}
+
+.pricing-card.recommended {
+  border-color: rgba(255, 107, 53, 0.4);
+  box-shadow: 0 0 30px var(--coral-glow);
+  transform: scale(1.03);
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+
+.pricing-card.recommended:hover {
+  transform: scale(1.03) translateY(-4px);
+}
+
+.pricing-recommend-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.pricing-name {
+  font-family: var(--font-display);
+  font-size: var(--h3-size);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-desc {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--coral);
+}
+
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pricing-features li {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.4;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.pricing-note {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* ===========================================
+   SLIDE: REASONS GRID (Slide 23)
+   =========================================== */
+.slide-reasons {
+  background: var(--bg-primary);
+}
+
+.reasons-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+}
+
+.reason-card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.reason-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 107, 53, 0.2);
+}
+
+.reason-icon {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.reason-num {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  color: var(--coral);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.reason-text {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.reason-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ===========================================
+   SLIDE: FAQ (Slide 24)
+   =========================================== */
+.slide-faq {
+  background: var(--bg-deep);
+}
+
+.faq-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 0.8vw, 0.75rem);
+}
+
+.faq-item {
+  padding: clamp(0.75rem, 1.2vw, 1.25rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.faq-item:hover {
+  border-color: rgba(255, 107, 53, 0.2);
+}
+
+.faq-q {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 600;
+  color: var(--coral-light);
+  margin-bottom: 0.3rem;
+}
+
+.faq-a {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===========================================
+   SLIDE: CTA (Slide 25)
+   =========================================== */
+.slide-cta {
+  background: linear-gradient(160deg, #1a1210 0%, #151215 40%, #13151A 100%);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.cta-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.cta-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: min(85vw, 700px);
+}
+
+.cta-quote .em {
+  background: linear-gradient(135deg, var(--coral), var(--coral-light), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-reminder {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+/* ===========================================
+   SLIDE: CONTACT (Slide 26)
+   =========================================== */
+.slide-contact {
+  background: linear-gradient(160deg, #13151A 0%, #1a1210 50%, #151215 100%);
+}
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-gap);
+}
+
+.contact-methods {
+  display: flex;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  min-width: 140px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.contact-method:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 107, 53, 0.3);
+}
+
+.contact-icon {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.contact-platform {
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  font-weight: 700;
+}
+
+.contact-id {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+}
+
+.contact-qr-placeholder {
+  width: clamp(100px, 18vw, 160px);
+  height: clamp(100px, 18vw, 160px);
+  background: var(--bg-secondary);
+  border: 2px dashed var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.contact-cta {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--coral-light);
+  font-weight: 600;
+  text-align: center;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  background: var(--coral-soft);
+  border: 1px solid rgba(255, 107, 53, 0.2);
+  border-radius: 12px;
+  max-width: 500px;
+}
+
+.contact-closing {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: var(--element-gap);
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   =========================================== */
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.75rem, 3vw, 2rem);
+    --content-gap: clamp(0.5rem, 1.2vw, 1rem);
+    --title-size: clamp(1.5rem, 4.5vw, 3rem);
+    --h2-size: clamp(1rem, 3vw, 1.75rem);
+    --data-size: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+
+@media (max-height: 600px) {
+  :root {
+    --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+    --content-gap: clamp(0.4rem, 1vw, 0.75rem);
+    --title-size: clamp(1.3rem, 4vw, 2.2rem);
+    --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    --data-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --slide-padding: clamp(0.4rem, 2vw, 1rem);
+    --title-size: clamp(1rem, 3.5vw, 1.5rem);
+    --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+    --body-size: clamp(0.65rem, 1vw, 0.85rem);
+  }
+  .nav-dots, .keyboard-hint { display: none; }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --title-size: clamp(1.4rem, 7vw, 2.8rem);
+  }
+  .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+  .data-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+  .reasons-grid { grid-template-columns: 1fr; }
+  .pricing-cards { flex-direction: column; align-items: center; }
+}
+
+/* ===========================================
+   REDUCED MOTION
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.2s !important;
+  }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar"></div>
+
+<!-- Navigation Dots -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- Keyboard Hint -->
+<div class="keyboard-hint" id="keyboardHint">↑↓ 空格 翻页 · P 演讲者视图 · 点击圆点跳转</div>
+
+<!-- ============================================
+     SLIDE 1: COVER
+     ============================================ -->
+<section class="slide slide-cover" id="slide-1">
+  <canvas class="particles-canvas" id="particlesCover"></canvas>
+  <div class="slide-content cover-content">
+    <p class="reveal cover-author" style="transition-delay:0.2s">Alex</p>
+    <h1 class="reveal cover-title" style="transition-delay:0.4s">
+      你的简历，<br/>不应该被<span class="highlight">3秒扔掉</span>
+    </h1>
+    <p class="reveal cover-subtitle" style="transition-delay:0.8s">大学生求职 · 简历优化 + 求职陪跑</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 2: PAIN POINT 1 - 简历石沉大海
+     ============================================ -->
+<section class="slide slide-pain" id="slide-2">
+  <div class="ambient-orb orb-coral" style="opacity:0.08; top:-20%; right:-15%"></div>
+  <div class="slide-content pain-content">
+    <span class="reveal pain-badge">痛点一</span>
+    <h2 class="reveal pain-title">简历石沉大海</h2>
+    <p class="reveal pain-desc">投了50家，回复不到5家。精心写的简历，为什么总是已读不回？</p>
+    <div class="reveal number-container" style="margin-top:0.5rem">
+      <span class="big-number" id="counter-6">0</span>
+      <span class="number-suffix">秒</span>
+    </div>
+    <p class="reveal big-number-label">—— HR平均看一份简历的时间</p>
+    <div class="reveal pain-insight" style="transition-delay:0.8s">
+      不是你不够好，是你的简历不会「说话」
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 3: PAIN POINT 2 - 面试像上刑场
+     ============================================ -->
+<section class="slide slide-pain" id="slide-3">
+  <div class="ambient-orb orb-coral" style="opacity:0.06; top:40%; right:-20%"></div>
+  <div class="slide-content pain-content">
+    <span class="reveal pain-badge">痛点二</span>
+    <h2 class="reveal pain-title">面试像上刑场</h2>
+    <p class="reveal pain-desc">自我介绍磕巴、被追问实习细节卡壳、反问环节不知道问什么——明明有能力，就是说不到点子上。</p>
+    <div class="reveal pain-insight" style="margin-top:1rem">
+      面试不是「考试」，是「匹配度沟通」—— 大多数人都搞错了方向
+    </div>
+    <p class="reveal" style="font-family:var(--font-mono);font-size:var(--small-size);color:var(--text-muted);margin-top:1rem">
+      85%的大学生面试失败不是因为能力，是因为不会表达
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 4: PAIN POINT 3 - 不知道往哪走
+     ============================================ -->
+<section class="slide slide-pain" id="slide-4">
+  <div class="ambient-orb orb-yellow" style="opacity:0.06; top:30%; left:30%"></div>
+  <div class="slide-content pain-content">
+    <span class="reveal pain-badge">痛点三</span>
+    <h2 class="reveal pain-title">不知道往哪走</h2>
+    <p class="reveal pain-desc">运营、市场、产品、管培……看到岗位JD觉得「好像都可以，又好像都不行」。</p>
+    <div class="reveal pain-insight" style="margin-top:1rem">
+      非技术岗看的是「可迁移能力」，不是专业对口。你没有看清自己的优势，所以海投 = 白投。
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 5: BRIDGE - 你不是不够好
+     ============================================ -->
+<section class="slide slide-bridge" id="slide-5">
+  <div class="ambient-orb orb-mint" style="opacity:0.1; bottom:-10%;right:-10%"></div>
+  <div class="ambient-orb orb-coral" style="opacity:0.08; top:-10%;left:-10%"></div>
+  <div class="slide-content bridge-content">
+    <p class="reveal-blur bridge-quote" style="transition-delay:0.3s">
+      求职<span class="em">不是买彩票</span>，<br/>是有方法论的
+    </p>
+    <p class="reveal bridge-sub" style="transition-delay:0.8s">
+      三个痛点的本质是同一个：信息差 + 方法差 + 呈现差<br/>我是 Alex，我帮大学生解决的就是这件事
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 6: ABOUT ALEX
+     ============================================ -->
+<section class="slide slide-story" id="slide-6">
+  <div class="ambient-orb orb-coral" style="opacity:0.05; bottom:-10%;right:-5%"></div>
+  <div class="slide-content story-content">
+    <div class="reveal story-left">
+      <div class="story-avatar">
+        <!-- Placeholder: Alex Profile Photo -->
+        👤
+      </div>
+      <div class="story-tags">
+        <span class="story-tag">#大学生求职教练</span>
+        <span class="story-tag">#简历优化师</span>
+        <span class="story-tag">#非技术岗求职专家</span>
+      </div>
+    </div>
+    <div class="reveal story-right">
+      <h2 class="story-title">关于 Alex</h2>
+      <div class="story-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-text"><strong>起点：</strong>投了100多份简历，几乎没有回音。和你们一样迷茫。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-text"><strong>转折：</strong>发现非技术岗的核心不是「你有什么经历」，而是「你怎么讲你的经历」。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-text"><strong>现在：</strong>已帮助 <strong>200+</strong> 位大学生拿到心仪offer。这条路，我陪你走。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 7: SERVICE OVERVIEW
+     ============================================ -->
+<section class="slide slide-service-overview" id="slide-7">
+  <div class="ambient-orb orb-coral" style="opacity:0.05; top:-10%;right:-10%"></div>
+  <div class="ambient-orb orb-mint" style="opacity:0.05; bottom:-10%;left:-10%"></div>
+  <div class="slide-content overview-content">
+    <h2 class="reveal overview-title">我的服务全景</h2>
+    <p class="reveal overview-subtitle">两件事，解决你的求职困境</p>
+    <div class="overview-cards">
+      <div class="reveal-left overview-card">
+        <div class="overview-card-icon">📄</div>
+        <h3 class="overview-card-title">简历优化</h3>
+        <p class="overview-card-desc">让你的简历被HR看到并留下<br/>深度诊断 + 叙事重构 + 文稿精修</p>
+      </div>
+      <div class="reveal overview-connector" style="transition-delay:0.5s">
+        <div class="overview-arrow">→</div>
+        <p class="overview-connector-text">简历是敲门砖<br/>策略才是上岸关键</p>
+      </div>
+      <div class="reveal-right overview-card">
+        <div class="overview-card-icon">🏃</div>
+        <h3 class="overview-card-title">求职陪跑</h3>
+        <p class="overview-card-desc">从投递到offer，全程有人带路<br/>策略制定 + 面试模拟 + offer谈判</p>
+      </div>
+    </div>
+    <p class="reveal overview-bottom" style="transition-delay:0.8s">
+      简历优化帮你拿到面试，求职陪跑帮你拿到offer
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 8: RESUME OPTIMIZATION INTRO
+     ============================================ -->
+<section class="slide slide-service-intro" id="slide-8">
+  <div class="ambient-orb orb-coral" style="opacity:0.06; top:-15%;right:-10%"></div>
+  <div class="slide-content intro-content">
+    <span class="reveal intro-badge">服务详解一</span>
+    <h2 class="reveal intro-title">简历优化：不止是改格式</h2>
+    <p class="reveal intro-desc">
+      不是帮你「美化」简历，是帮你<span style="color:var(--coral-light);font-weight:600">「翻译」你的能力</span>。
+      把那些看起来「普通」的经历，翻译成招聘方想看的语言。
+    </p>
+    <div class="reveal intro-diff">
+      <div class="diff-card bad">
+        <p class="diff-card-label bad">✗ 普通改简历</p>
+        <p class="diff-card-text">换个模板、改改措辞、调下排版——HR看完还是记不住</p>
+      </div>
+      <div class="diff-card good">
+        <p class="diff-card-label good">✓ Alex 的方法</p>
+        <p class="diff-card-text">重构叙事逻辑 + 匹配岗位JD + STAR法则 + 量化成果——把你「翻译」成HR想招的人</p>
+      </div>
+    </div>
+    <p class="reveal intro-audience">
+      适合：不知怎么写简历 / 简历石沉大海 / 经历看起来「普通」的同学
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 9: RESUME 4-STEP WORKFLOW
+     ============================================ -->
+<section class="slide slide-process" id="slide-9">
+  <div class="ambient-orb orb-coral" style="opacity:0.04; top:-10%;right:-15%"></div>
+  <div class="slide-content process-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">简历优化：四步工作流</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">从一张白纸到面试收割机</p>
+    <div class="reveal process-steps">
+      <div class="process-step">
+        <span class="process-step-num">01</span>
+        <div class="process-step-icon">🔍</div>
+        <h3 class="process-step-title">深度诊断</h3>
+        <p class="process-step-desc">1v1沟通了解你的经历、优势、目标岗位，诊断问题所在</p>
+        <span class="process-deliverable">输出：诊断报告</span>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">02</span>
+        <div class="process-step-icon">🔄</div>
+        <h3 class="process-step-title">叙事重构</h3>
+        <p class="process-step-desc">用STAR法则+岗位JD重新组织你的经历，建立故事框架</p>
+        <span class="process-deliverable">输出：故事框架</span>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">03</span>
+        <div class="process-step-icon">✨</div>
+        <h3 class="process-step-title">文稿精修</h3>
+        <p class="process-step-desc">逐字打磨、量化成果、突出亮点，把普通变成亮眼</p>
+        <span class="process-deliverable">输出：精修稿</span>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">04</span>
+        <div class="process-step-icon">✅</div>
+        <h3 class="process-step-title">终审定稿</h3>
+        <p class="process-step-desc">多轮反馈优化 + 格式适配，确保最佳呈现效果</p>
+        <span class="process-deliverable">输出：终版简历</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 10: BEFORE vs AFTER
+     ============================================ -->
+<section class="slide slide-before-after" id="slide-10">
+  <div class="ambient-orb orb-mint" style="opacity:0.06; bottom:-10%;right:-10%"></div>
+  <div class="slide-content ba-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">简历优化：Before vs After</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">同样的经历，不同的呈现</p>
+    <div class="reveal ba-pair" style="transition-delay:0.3s">
+      <div class="ba-card before">
+        <p class="ba-label before">❌ BEFORE</p>
+        <div class="ba-text">
+          「负责学生会活动策划，组织过多次校园活动」
+        </div>
+        <p style="font-size:var(--small-size);color:var(--text-muted);margin-top:0.5rem">模糊、无量化、无亮点</p>
+      </div>
+      <div class="ba-card after">
+        <p class="ba-label after">✅ AFTER</p>
+        <div class="ba-text">
+          「主导策划3场500+人校园活动，统筹跨部门20人团队，活动参与度提升40%」
+        </div>
+        <p style="font-size:var(--small-size);color:var(--mint);margin-top:0.5rem">具体、量化、成果导向</p>
+      </div>
+    </div>
+    <div class="reveal ba-annotations" style="transition-delay:0.6s">
+      <span class="ba-annotation">动词强化</span>
+      <span class="ba-annotation">数据量化</span>
+      <span class="ba-annotation">成果导向</span>
+      <span class="ba-annotation">JD关键词匹配</span>
+    </div>
+    <p class="reveal ba-quote" style="transition-delay:0.8s">
+      好的简历不是写你做了什么，是写你创造了什么价值
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 11: JOB COACHING INTRO
+     ============================================ -->
+<section class="slide slide-service-intro" id="slide-11">
+  <div class="ambient-orb orb-mint" style="opacity:0.06; top:-15%;left:-10%"></div>
+  <div class="slide-content intro-content">
+    <span class="reveal intro-badge">服务详解二</span>
+    <h2 class="reveal intro-title">求职陪跑：求职不是一个人的战斗</h2>
+    <p class="reveal intro-desc">
+      求职不是「投简历 → 等通知 → 面试 → 等结果」这么简单，每一步都有策略。
+      你需要的不是一个人硬扛，是有经验的「队友」。
+    </p>
+    <div class="reveal intro-diff">
+      <div class="diff-card bad">
+        <p class="diff-card-label bad">✗ 自己求职</p>
+        <p class="diff-card-text">盲目海投、面试随缘、offer被动接受、薪资不敢谈</p>
+      </div>
+      <div class="diff-card good">
+        <p class="diff-card-label good">✓ 有Alex陪跑</p>
+        <p class="diff-card-text">精准策略、面试模拟训练、offer比较谈判、每一步都有人带</p>
+      </div>
+    </div>
+    <p class="reveal intro-audience">
+      适合：投了很多没回音 / 面试紧张发挥不好 / 不知道选哪个offer / 需要有人推一把
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 12: FULL CHAIN COVERAGE
+     ============================================ -->
+<section class="slide slide-process-map" id="slide-12">
+  <div class="ambient-orb orb-yellow" style="opacity:0.05; top:20%;right:20%"></div>
+  <div class="slide-content map-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">求职陪跑：全链路覆盖</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">这10个环节，每一个我都陪你走</p>
+    <div class="reveal map-nodes" style="transition-delay:0.3s">
+      <div class="map-node"><span class="map-node-num">01</span><span class="map-node-icon">🧭</span><span class="map-node-label">职业方向梳理</span></div>
+      <div class="map-node"><span class="map-node-num">02</span><span class="map-node-icon">🎯</span><span class="map-node-label">目标企业筛选</span></div>
+      <div class="map-node"><span class="map-node-num">03</span><span class="map-node-icon">📊</span><span class="map-node-label">投递策略制定</span></div>
+      <div class="map-node"><span class="map-node-num">04</span><span class="map-node-icon">📝</span><span class="map-node-label">简历定制优化</span></div>
+      <div class="map-node"><span class="map-node-num">05</span><span class="map-node-icon">📨</span><span class="map-node-label">网申/内推指导</span></div>
+      <div class="map-node"><span class="map-node-num">06</span><span class="map-node-icon">✏️</span><span class="map-node-label">笔试准备</span></div>
+      <div class="map-node"><span class="map-node-num">07</span><span class="map-node-icon">🎤</span><span class="map-node-label">面试模拟训练</span></div>
+      <div class="map-node"><span class="map-node-num">08</span><span class="map-node-icon">🔄</span><span class="map-node-label">面试复盘迭代</span></div>
+      <div class="map-node"><span class="map-node-num">09</span><span class="map-node-icon">⚖️</span><span class="map-node-label">Offer评估对比</span></div>
+      <div class="map-node"><span class="map-node-num">10</span><span class="map-node-icon">🤝</span><span class="map-node-label">入职准备与谈判</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 13: CORE MODULE DETAILS
+     ============================================ -->
+<section class="slide slide-features" id="slide-13">
+  <div class="ambient-orb orb-coral" style="opacity:0.05; bottom:-10%;left:-10%"></div>
+  <div class="slide-content features-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">求职陪跑：核心模块详解</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">三个最关键的价值点</p>
+    <div class="features-cards">
+      <div class="reveal feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title">投递策略</h3>
+        <p class="feature-desc">帮你建立「目标企业矩阵」，告别海投。根据你的优势和岗位匹配度，精准投递最有希望的公司。告别「看到就投」，学会「瞄准再投」。</p>
+      </div>
+      <div class="reveal feature-card" style="transition-delay:0.3s">
+        <div class="feature-icon">🎤</div>
+        <h3 class="feature-title">面试模拟</h3>
+        <p class="feature-desc">真实场景1v1模拟 + 逐题复盘 + 话术打磨。把每个可能的问题都过一遍，练到不紧张为止。真正面试的时候，你会发现这些问题你都练过。</p>
+      </div>
+      <div class="reveal feature-card" style="transition-delay:0.5s">
+        <div class="feature-icon">💼</div>
+        <h3 class="feature-title">Offer谈判</h3>
+        <p class="feature-desc">教你如何比较offer、如何谈薪资、如何选择最适合自己的。大多数人不敢谈、不会谈，结果少拿了30-50%的薪资。这个环节，我帮你拿走。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 14: SERVICE VALUE SUMMARY
+     ============================================ -->
+<section class="slide slide-equation" id="slide-14">
+  <div class="ambient-orb orb-coral" style="opacity:0.06; top:-15%;left:50%;transform:translateX(-50%)"></div>
+  <div class="slide-content equation-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">服务价值总结</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">一个公式看懂</p>
+    <div class="reveal equation-box" style="transition-delay:0.3s">
+      <span class="equation-factor">好简历</span>
+      <span class="equation-operator">×</span>
+      <span class="equation-factor">好策略</span>
+      <span class="equation-operator">×</span>
+      <span class="equation-factor">好执行</span>
+      <span class="equation-equals">=</span>
+      <span class="equation-result">好offer</span>
+    </div>
+    <div class="reveal equation-mapping" style="transition-delay:0.6s">
+      <span class="equation-map-item"><span>简历优化</span> → 好简历</span>
+      <span class="equation-map-item"><span>求职陪跑</span> → 好策略 + 好执行</span>
+    </div>
+    <p class="reveal equation-bottom" style="transition-delay:0.8s">求职不是玄学，是系统工程</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 15: DATA WALL
+     ============================================ -->
+<section class="slide slide-data" id="slide-15">
+  <div class="ambient-orb orb-coral" style="opacity:0.1; top:-10%;right:-10%"></div>
+  <div class="ambient-orb orb-yellow" style="opacity:0.06; bottom:-5%;left:-5%"></div>
+  <div class="slide-content data-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">数据大字报</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">用数字说话</p>
+    <div class="data-grid">
+      <div class="reveal data-card">
+        <p class="data-number coral" id="data-200">0</p>
+        <p class="data-label">大学生已通过服务<br/>拿到满意offer</p>
+      </div>
+      <div class="reveal data-card" style="transition-delay:0.3s">
+        <p class="data-number yellow" id="data-300">0</p>
+        <p class="data-label">简历优化后<br/>面试邀约率平均提升</p>
+      </div>
+      <div class="reveal data-card" style="transition-delay:0.5s">
+        <p class="data-number mint" id="data-85">0</p>
+        <p class="data-label">求职陪跑学员<br/>首月offer率</p>
+      </div>
+      <div class="reveal data-card" style="transition-delay:0.7s">
+        <p class="data-number coral" id="data-40">0</p>
+        <p class="data-label">学员平均薪资涨幅<br/>（相对首份offer）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 16: CASE STUDY 1 - LISA
+     ============================================ -->
+<section class="slide slide-case" id="slide-16">
+  <div class="ambient-orb orb-coral" style="opacity:0.04; top:-15%;right:-10%"></div>
+  <div class="slide-content case-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">案例故事一：普通二本 → 大厂运营</h2>
+    <div class="reveal case-header" style="transition-delay:0.2s">
+      <div class="case-avatar-sm">L</div>
+      <div class="case-meta">
+        <p class="case-name">Lisa</p>
+        <p class="case-subtitle">二本市场营销专业</p>
+      </div>
+    </div>
+    <div class="reveal case-story" style="transition-delay:0.4s">
+      <div class="case-phase">
+        <p class="case-phase-title start">起点</p>
+        <p class="case-phase-text">二本院校、实习经历一般、简历投了2个月，0个面试</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title process">过程</p>
+        <p class="case-phase-text">简历诊断 → 发现经历描述太「校园化」→ 重构为「项目化」表达 → 制定精准投递策略</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title result">结果</p>
+        <p class="case-phase-text"><strong>3周内拿到6个面试</strong> → 最终拿下某互联网大厂运营岗offer，<strong>月薪12K+</strong></p>
+      </div>
+    </div>
+    <p class="reveal case-quote" style="transition-delay:0.7s">「原来我只是不会讲故事」</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 17: CASE STUDY 2 - JACK
+     ============================================ -->
+<section class="slide slide-case" id="slide-17">
+  <div class="ambient-orb orb-mint" style="opacity:0.04; top:-15%;left:-10%"></div>
+  <div class="slide-content case-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">案例故事二：跨专业逆袭 → 快消管培</h2>
+    <div class="reveal case-header" style="transition-delay:0.2s">
+      <div class="case-avatar-sm">J</div>
+      <div class="case-meta">
+        <p class="case-name">Jack</p>
+        <p class="case-subtitle">英语专业，零相关实习</p>
+      </div>
+    </div>
+    <div class="reveal case-story" style="transition-delay:0.4s">
+      <div class="case-phase">
+        <p class="case-phase-title start">起点</p>
+        <p class="case-phase-text">英语专业、没有快消实习、对行业完全不了解</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title process">过程</p>
+        <p class="case-phase-text">职业方向梳理 → 挖掘可迁移能力 → 简历重新包装为「沟通+项目管理」→ 模拟群面+单面各3轮</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title result">结果</p>
+        <p class="case-phase-text"><strong>拿到2家头部快消管培offer</strong> → 最终选择宝洁</p>
+      </div>
+    </div>
+    <p class="reveal case-quote" style="transition-delay:0.7s">「专业不对口不是问题，不会'翻译'自己的经历才是」</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 18: CASE STUDY 3 - MIKE
+     ============================================ -->
+<section class="slide slide-case" id="slide-18">
+  <div class="ambient-orb orb-yellow" style="opacity:0.04; bottom:-10%;right:-10%"></div>
+  <div class="slide-content case-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">案例故事三：0实习 → 产品助理</h2>
+    <div class="reveal case-header" style="transition-delay:0.2s">
+      <div class="case-avatar-sm">M</div>
+      <div class="case-meta">
+        <p class="case-name">Mike</p>
+        <p class="case-subtitle">大三在读，无实习经验</p>
+      </div>
+    </div>
+    <div class="reveal case-story" style="transition-delay:0.4s">
+      <div class="case-phase">
+        <p class="case-phase-title start">起点</p>
+        <p class="case-phase-text">大三、无实习、简历上只有社团和课程项目</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title process">过程</p>
+        <p class="case-phase-text">挖掘课程项目价值 → 重新包装为「产品实践」→ 突出「问题解决」和「数据思维」→ 先中小厂练手再冲大厂</p>
+      </div>
+      <div class="case-phase">
+        <p class="case-phase-title result">结果</p>
+        <p class="case-phase-text"><strong>1个月拿到4个面试</strong> → 最终某互联网公司产品助理岗</p>
+      </div>
+    </div>
+    <p class="reveal case-quote" style="transition-delay:0.7s">「好的简历能让你没有实习也看起来很有经验」</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 19: WITH vs WITHOUT COMPARISON
+     ============================================ -->
+<section class="slide slide-comparison" id="slide-19">
+  <div class="ambient-orb orb-coral" style="opacity:0.05; top:-10%;right:-10%"></div>
+  <div class="slide-content comp-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">有服务 vs 没服务：差距一目了然</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">同样的起点，不同的结果</p>
+    <div class="reveal comp-rows" style="transition-delay:0.3s">
+      <!-- Row 1 -->
+      <div class="comp-row">
+        <span class="comp-label">投递方式</span>
+        <div class="comp-bar-group">
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar bad" style="--bar-width:6%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--danger)">海投</span>
+          <span class="comp-value" style="color:var(--danger)">3%</span>
+          <span class="comp-arrow">→</span>
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar good" style="--bar-width:80%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--mint)">精准</span>
+          <span class="comp-value" style="color:var(--mint)">40%</span>
+        </div>
+      </div>
+      <!-- Row 2 -->
+      <div class="comp-row">
+        <span class="comp-label">简历质量</span>
+        <div class="comp-bar-group">
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar bad" style="--bar-width:12%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--danger)">HR停留</span>
+          <span class="comp-value" style="color:var(--danger)">6s</span>
+          <span class="comp-arrow">→</span>
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar mint-bar" style="--bar-width:60%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--mint)">HR停留</span>
+          <span class="comp-value" style="color:var(--mint)">30s+</span>
+        </div>
+      </div>
+      <!-- Row 3 -->
+      <div class="comp-row">
+        <span class="comp-label">面试表现</span>
+        <div class="comp-bar-group">
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar bad" style="--bar-width:30%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--danger)">通过率</span>
+          <span class="comp-value" style="color:var(--danger)">15%</span>
+          <span class="comp-arrow">→</span>
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar good" style="--bar-width:100%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--mint)">通过率</span>
+          <span class="comp-value" style="color:var(--mint)">70%</span>
+        </div>
+      </div>
+      <!-- Row 4 -->
+      <div class="comp-row">
+        <span class="comp-label">Offer选择</span>
+        <div class="comp-bar-group">
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar bad" style="--bar-width:50%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--danger)">被动接受</span>
+          <span class="comp-arrow">→</span>
+          <div class="comp-bar-wrapper">
+            <div class="comp-bar yellow-bar" style="--bar-width:100%"></div>
+          </div>
+          <span class="comp-value" style="color:var(--yellow)">可谈判</span>
+          <span class="comp-value" style="color:var(--yellow)">+30-50%</span>
+        </div>
+      </div>
+    </div>
+    <p class="reveal comp-bottom" style="transition-delay:0.8s">不是你的能力差距，是方法的差距</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 20: TESTIMONIALS 1
+     ============================================ -->
+<section class="slide slide-testimonial" id="slide-20">
+  <div class="ambient-orb orb-coral" style="opacity:0.04; top:-10%;left:-10%"></div>
+  <div class="slide-content testimonial-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">学员反馈（一）</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">他们这样说</p>
+    <div class="reveal testimonial-cards" style="transition-delay:0.3s">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">王</div>
+          <div>
+            <p class="testimonial-name">小王 / 23届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「简历优化后投的第一家公司就收到了面试！之前投了一个月都没反应，太惊喜了」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">李</div>
+          <div>
+            <p class="testimonial-name">Lisa / 24届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「最感动的是模拟面试环节，Alex帮我把每个可能的问题都过了一遍，真正面试的时候完全不紧张」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">陈</div>
+          <div>
+            <p class="testimonial-name">小陈 / 25届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「我本来觉得自己经历很普通没什么好写的，但是聊完之后发现原来我有这么多亮点可以挖掘」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 21: TESTIMONIALS 2
+     ============================================ -->
+<section class="slide slide-testimonial" id="slide-21">
+  <div class="ambient-orb orb-mint" style="opacity:0.04; bottom:-10%;right:-10%"></div>
+  <div class="slide-content testimonial-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">学员反馈（二）</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">更多真实声音</p>
+    <div class="reveal testimonial-cards" style="transition-delay:0.3s">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <p class="testimonial-name">Jack / 24届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「offer谈判的时候按照你教的方法去谈，多拿了20%的薪资，这服务已经十倍回本了」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <p class="testimonial-name">Mike / 25届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「投递策略太重要了！以前就是看到就投，现在是瞄准了再投，效率完全不一样」</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">李</div>
+          <div>
+            <p class="testimonial-name">小李 / 24届</p>
+          </div>
+        </div>
+        <p class="testimonial-text">「舍友推荐来的，一开始还犹豫，现在只想说：早点来就好了！」</p>
+      </div>
+    </div>
+    <div class="reveal testimonial-satisfaction" style="transition-delay:0.8s">
+      <p class="satisfaction-number">98%</p>
+      <p class="satisfaction-label">累计好评XXX+条，满意度</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 22: PRICING
+     ============================================ -->
+<section class="slide slide-pricing" id="slide-22">
+  <div class="ambient-orb orb-coral" style="opacity:0.06; top:-10%;left:-10%"></div>
+  <div class="slide-content pricing-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">服务套餐</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">选择最适合你的方案</p>
+    <div class="pricing-cards">
+      <div class="reveal pricing-card" style="transition-delay:0.15s">
+        <h3 class="pricing-name">套餐 A</h3>
+        <p class="pricing-desc">简历优化（单次）</p>
+        <p class="pricing-price">¥XXX</p>
+        <ul class="pricing-features">
+          <li>深度诊断 + 诊断报告</li>
+          <li>叙事重构</li>
+          <li>文稿精修</li>
+          <li>终审定稿</li>
+          <li>免费初步诊断沟通</li>
+        </ul>
+      </div>
+      <div class="reveal pricing-card" style="transition-delay:0.35s">
+        <h3 class="pricing-name">套餐 B</h3>
+        <p class="pricing-desc">求职陪跑（全程）</p>
+        <p class="pricing-price">¥XXX</p>
+        <ul class="pricing-features">
+          <li>简历优化 + 全链路陪伴</li>
+          <li>全流程求职策略</li>
+          <li>面试模拟 + 复盘</li>
+          <li>Offer谈判指导</li>
+          <li>3个月全程陪伴</li>
+        </ul>
+      </div>
+      <div class="reveal pricing-card recommended" style="transition-delay:0.55s">
+        <span class="pricing-recommend-badge">★ 最推荐</span>
+        <h3 class="pricing-name">套餐 C</h3>
+        <p class="pricing-desc">简历优化 + 求职陪跑</p>
+        <p class="pricing-price">¥XXX</p>
+        <ul class="pricing-features">
+          <li>套餐A + B全部权益</li>
+          <li>优先响应通道</li>
+          <li>额外1次深度咨询</li>
+          <li>求职资源包赠送</li>
+          <li>最优性价比</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal pricing-note" style="transition-delay:0.7s">所有套餐均包含1次免费初步诊断沟通，不满意不收费</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 23: WHY CHOOSE ME
+     ============================================ -->
+<section class="slide slide-reasons" id="slide-23">
+  <div class="ambient-orb orb-coral" style="opacity:0.04; bottom:-15%;right:-5%"></div>
+  <div class="slide-content reasons-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">为什么选我？</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">6个让你放心的理由</p>
+    <div class="reveal reasons-grid" style="transition-delay:0.2s">
+      <div class="reason-card">
+        <div class="reason-icon">🎓</div>
+        <div class="reason-num">01</div>
+        <p class="reason-text"><strong>大学生视角</strong><br/>我走过你正在走的路，不是高高在上的「专家」</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🎯</div>
+        <div class="reason-num">02</div>
+        <p class="reason-text"><strong>非技术岗专精</strong><br/>运营/市场/产品/管培/快消……这些岗位我懂</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">📚</div>
+        <div class="reason-num">03</div>
+        <p class="reason-text"><strong>方法论系统</strong><br/>不是凭经验改，有完整的方法论和模板体系</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🤝</div>
+        <div class="reason-num">04</div>
+        <p class="reason-text"><strong>全程陪伴</strong><br/>不是交完简历就结束，是全程跟进的深度服务</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">📊</div>
+        <div class="reason-num">05</div>
+        <p class="reason-text"><strong>结果可验证</strong><br/>200+ 成功案例，数据不说谎</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🛡️</div>
+        <div class="reason-num">06</div>
+        <p class="reason-text"><strong>不满意退款</strong><br/>首次诊断不满意，无条件退款</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 24: FAQ
+     ============================================ -->
+<section class="slide slide-faq" id="slide-24">
+  <div class="ambient-orb orb-mint" style="opacity:0.05; top:-15%;right:-10%"></div>
+  <div class="slide-content faq-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">常见问题快答</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">你可能想问的</p>
+    <div class="reveal faq-items" style="transition-delay:0.3s">
+      <div class="faq-item">
+        <p class="faq-q">Q: 我不是名校的，简历优化有用吗？</p>
+        <p class="faq-a">A: 当然。简历优化不是「包装成名校」，是最大化呈现你自己的真实优势。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q: 求职陪跑的周期多长？</p>
+        <p class="faq-a">A: 标准套餐为3个月，覆盖完整的求职周期。也可根据需求定制。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q: 服务适合什么岗位方向？</p>
+        <p class="faq-a">A: 非技术岗为主：运营、市场、产品、管培、HR、销售、咨询、快消等。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q: 可以只做简历不做陪跑吗？</p>
+        <p class="faq-a">A: 当然可以，两个服务独立购买，也可以组合购买套餐C（推荐）。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q: 怎么开始？</p>
+        <p class="faq-a">A: 私信/添加微信，我们先做一次免费初步沟通。满意再继续。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 25: CTA
+     ============================================ -->
+<section class="slide slide-cta" id="slide-25">
+  <div class="ambient-orb orb-coral" style="opacity:0.12; top:-10%;right:-20%"></div>
+  <div class="ambient-orb orb-yellow" style="opacity:0.06; bottom:-10%;left:-10%"></div>
+  <div class="slide-content cta-content">
+    <p class="reveal cta-subtitle" style="transition-delay:0.2s">种一棵树最好的时间是十年前，其次是现在</p>
+    <h2 class="reveal cta-quote" style="transition-delay:0.5s">
+      你离<span class="em">好offer</span>的距离，<br/>只差一次<span class="em">专业的准备</span>
+    </h2>
+    <p class="reveal cta-reminder" style="transition-delay:0.9s">
+      不要再让焦虑消耗你的时间<br/>让专业的我陪你走完这段路
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 26: CONTACT
+     ============================================ -->
+<section class="slide slide-contact" id="slide-26">
+  <div class="ambient-orb orb-coral" style="opacity:0.08; top:-15%;right:-10%"></div>
+  <div class="ambient-orb orb-mint" style="opacity:0.05; bottom:-10%;left:-10%"></div>
+  <div class="slide-content contact-content">
+    <h2 class="reveal" style="font-family:var(--font-display);font-size:var(--h2-size);font-weight:700">联系我</h2>
+    <p class="reveal" style="font-family:var(--font-body);font-size:var(--body-size);color:var(--text-secondary)">让你的求职路，从此不一样</p>
+    <div class="reveal contact-methods" style="transition-delay:0.3s">
+      <div class="contact-method">
+        <div class="contact-icon">💬</div>
+        <p class="contact-platform">微信</p>
+        <p class="contact-id">Alex_xxxxx</p>
+      </div>
+      <div class="contact-method">
+        <div class="contact-icon">📕</div>
+        <p class="contact-platform">小红书</p>
+        <p class="contact-id">@Alex求职说</p>
+      </div>
+      <div class="contact-method">
+        <div class="contact-icon">📱</div>
+        <p class="contact-platform">公众号</p>
+        <p class="contact-id">Alex的求职笔记</p>
+      </div>
+      <div class="contact-method">
+        <div class="contact-qr-placeholder">
+          <!-- Placeholder: WeChat QR Code -->
+          📱<br/>微信二维码<br/>（占位符）
+        </div>
+      </div>
+    </div>
+    <div class="reveal contact-cta" style="transition-delay:0.7s">
+      私信发送【简历诊断】，即可获得一次免费初步评估
+    </div>
+    <p class="reveal contact-closing" style="transition-delay:0.9s">
+      Alex · 大学生求职教练 · 简历优化 + 求职陪跑
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     JAVASCRIPT: PRESENTATION CONTROLLER
+     ============================================ -->
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.currentSlide = 0;
+    this.totalSlides = this.slides.length;
+    this.isTransitioning = false;
+    this.navDotsContainer = document.getElementById('navDots');
+    this.keyboardHint = document.getElementById('keyboardHint');
+    this.progressBar = document.querySelector('.progress-bar');
+
+    this.init();
+  }
+
+  init() {
+    this.setupNavDots();
+    this.setupIntersectionObserver();
+    this.setupKeyboardNav();
+    this.setupTouchNav();
+    this.setupWheelNav();
+    this.setupNavDotClicks();
+    this.setupHintTimer();
+    this.setupCounterAnimations();
+    this.setupParticles();
+    this.setupPresenterBridge();
+
+    // Initial slide
+    this.goToSlide(0);
+  }
+
+  /* ---- Presenter Bridge (postMessage sync) ---- */
+  setupPresenterBridge() {
+    this.presenterWindow = null;
+
+    // Listen for navigation commands from presenter
+    window.addEventListener('message', (event) => {
+      const d = event.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'navigate') {
+        if (d.action === 'next') this.nextSlide();
+        else if (d.action === 'prev') this.prevSlide();
+        else if (d.action === 'goto' && typeof d.targetIndex === 'number') {
+          this.goToSlide(d.targetIndex);
+        }
+      } else if (d.type === 'request_sync') {
+        if (!this.presenterWindow || this.presenterWindow.closed) return;
+        this._broadcastSlideChange(this.currentSlide);
+      }
+    });
+  }
+
+  _openPresenter() {
+    if (this.presenterWindow && !this.presenterWindow.closed) {
+      this.presenterWindow.focus();
+      return;
+    }
+    // Auto-open presenter view (may be blocked by popup blocker)
+    try {
+      const presenterUrl = new URL('../../presenter/index.html', window.location.href);
+      this.presenterWindow = window.open(presenterUrl.href, 'presenter',
+        'width=1100,height=700,left=50,top=50');
+    } catch (e) {
+      console.warn('Failed to open presenter window:', e);
+    }
+  }
+
+  _broadcastSlideChange(index) {
+    if (!this.presenterWindow || this.presenterWindow.closed) return;
+    this.presenterWindow.postMessage({
+      type: 'slide_change',
+      currentIndex: index,
+      totalSlides: this.totalSlides,
+      timestamp: Date.now()
+    }, '*');
+  }
+
+  /* ---- Navigation Dots ---- */
+  setupNavDots() {
+    this.navDotsContainer.innerHTML = '';
+    for (let i = 0; i < this.totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'nav-dot';
+      dot.setAttribute('aria-label', `跳转到第${i + 1}页`);
+      dot.dataset.index = i;
+      this.navDotsContainer.appendChild(dot);
+    }
+  }
+
+  setupNavDotClicks() {
+    this.navDotsContainer.addEventListener('click', (e) => {
+      const dot = e.target.closest('.nav-dot');
+      if (!dot) return;
+      const index = parseInt(dot.dataset.index);
+      this.goToSlide(index);
+    });
+  }
+
+  updateNavDots(index) {
+    const dots = this.navDotsContainer.querySelectorAll('.nav-dot');
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+    });
+  }
+
+  /* ---- Intersection Observer for Animations ---- */
+  setupIntersectionObserver() {
+    const options = {
+      root: null,
+      rootMargin: '-10% 0px -10% 0px',
+      threshold: 0.3,
+    };
+
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          this.handleSlideVisible(entry.target);
+        }
+      });
+    }, options);
+
+    this.slides.forEach((slide) => this.observer.observe(slide));
+  }
+
+  handleSlideVisible(slide) {
+    const index = Array.from(this.slides).indexOf(slide);
+    this.currentSlide = index;
+    this.updateNavDots(index);
+    this.updateProgressBar();
+    this._broadcastSlideChange(index);
+  }
+
+  /* ---- Progress Bar ---- */
+  updateProgressBar() {
+    const pct = ((this.currentSlide + 1) / this.totalSlides) * 100;
+    this.progressBar.style.width = `${pct}%`;
+  }
+
+  /* ---- Slide Navigation ---- */
+  goToSlide(index) {
+    if (this.isTransitioning) return;
+    if (index < 0 || index >= this.totalSlides) return;
+
+    this.isTransitioning = true;
+    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+    this.currentSlide = index;
+
+    setTimeout(() => {
+      this.isTransitioning = false;
+    }, 600);
+  }
+
+  nextSlide() { this.goToSlide(this.currentSlide + 1); }
+  prevSlide() { this.goToSlide(this.currentSlide - 1); }
+
+  /* ---- Keyboard Navigation ---- */
+  setupKeyboardNav() {
+    document.addEventListener('keydown', (e) => {
+      switch (e.key) {
+        case 'ArrowDown':
+        case 'ArrowRight':
+        case ' ':
+          e.preventDefault();
+          this.nextSlide();
+          break;
+        case 'ArrowUp':
+        case 'ArrowLeft':
+          e.preventDefault();
+          this.prevSlide();
+          break;
+        case 'Home':
+          e.preventDefault();
+          this.goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          this.goToSlide(this.totalSlides - 1);
+          break;
+        case 'p':
+          e.preventDefault();
+          this._openPresenter();
+          break;
+      }
+    });
+  }
+
+  /* ---- Touch Navigation ---- */
+  setupTouchNav() {
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) this.nextSlide();
+        else this.prevSlide();
+      }
+    });
+  }
+
+  /* ---- Mouse Wheel ---- */
+  setupWheelNav() {
+    let wheelTimeout;
+    document.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (wheelTimeout) return;
+      wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 800);
+      if (e.deltaY > 20) this.nextSlide();
+      else if (e.deltaY < -20) this.prevSlide();
+    }, { passive: false });
+  }
+
+  /* ---- Keyboard Hint Auto-Hide ---- */
+  setupHintTimer() {
+    document.addEventListener('keydown', () => {
+      this.keyboardHint.classList.add('hidden');
+      clearTimeout(this._hintTimer);
+      this._hintTimer = setTimeout(() => {
+        this.keyboardHint.classList.remove('hidden');
+      }, 10000);
+    });
+  }
+
+  /* ---- Counter Animations ---- */
+  setupCounterAnimations() {
+    // Slide 2: Counter "6秒"
+    const counter6 = document.getElementById('counter-6');
+    if (counter6) {
+      const slide2 = document.getElementById('slide-2');
+      let counted6 = false;
+      const obs6 = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !counted6) {
+            counted6 = true;
+            this.animateCounter(counter6, 6, 1200);
+          }
+        });
+      }, { threshold: 0.3 });
+      obs6.observe(slide2);
+    }
+
+    // Slide 15: Data numbers
+    this.setupDataCounter('data-200', 200, '200+', 1500);
+    this.setupDataCounter('data-300', 300, '300%', 1800);
+    this.setupDataCounter('data-85', 85, '85%', 1500);
+    this.setupDataCounter('data-40', 40, '40%+', 1500);
+  }
+
+  setupDataCounter(id, target, display, duration) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    let counted = false;
+    const slide15 = document.getElementById('slide-15');
+    if (!slide15) return;
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          setTimeout(() => {
+            this.animateCounter(el, target, duration, display);
+          }, 300);
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(slide15);
+  }
+
+  animateCounter(el, target, duration, suffix) {
+    const start = performance.now();
+    const displaySuffix = suffix || String(target);
+
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+
+      if (progress < 1) {
+        el.textContent = current;
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = displaySuffix;
+      }
+    };
+
+    requestAnimationFrame(update);
+  }
+
+  /* ---- Particles Background (Cover) ---- */
+  setupParticles() {
+    const canvas = document.getElementById('particlesCover');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+
+    const createParticles = () => {
+      const count = Math.min(Math.floor(canvas.width * 0.06), 60);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          speedX: (Math.random() - 0.5) * 0.3,
+          speedY: (Math.random() - 0.5) * 0.3,
+          opacity: Math.random() * 0.4 + 0.1,
+        });
+      }
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 107, 53, ${p.opacity})`;
+        ctx.fill();
+      });
+
+      animationId = requestAnimationFrame(animate);
+    };
+
+    resize();
+    createParticles();
+    animate();
+
+    window.addEventListener('resize', () => {
+      resize();
+      createParticles();
+    });
+  }
+}
+
+// Initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  new SlidePresentation();
+});
+</script>
+
+</body>
+</html>
